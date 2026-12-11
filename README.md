@@ -13,7 +13,7 @@ Require the package, with Composer, in the root directory of your project.
 composer require puredazzle/wp-heroicons
 ```
 
-The plugin will be installed as a [must-use plugin](https://github.com/vinkla/wordplate#must-use-plugins).
+The plugin will be installed as a [must-use plugin](https://github.com/vinkla/wordplate#must-use-plugins). It requires WordPress 7.2 and PHP 8.4 or later.
 
 ## How to use
 
@@ -57,7 +57,7 @@ add_menu_page(
 
 ### Admin bar
 
-The admin bar requires WordPress 7.2 and the full icon name, including the style.
+The admin bar requires the full icon name, including the style.
 
 ```php
 add_action('admin_bar_menu', function (WP_Admin_Bar $bar) {
@@ -70,7 +70,7 @@ add_action('admin_bar_menu', function (WP_Admin_Bar $bar) {
 }, 100);
 ```
 
-On WordPress 7.1 and later the icons are also registered in the `heroicons` icon collection.
+The icons are also registered in the `heroicons` icon collection.
 
 ## Updating the icons
 

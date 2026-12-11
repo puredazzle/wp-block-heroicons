@@ -15,12 +15,18 @@
  * Author: Chris Andersson
  * Author URI: https://github.com/puredazzle
  * Version: 2.0.0
+ * Requires at least: 7.2
  * Requires PHP: 8.4
  * Plugin URI: https://github.com/puredazzle/wp-heroicons
  * GitHub Plugin URI: puredazzle/wp-heroicons
  */
 
 declare(strict_types=1);
+
+// WordPress doesn't check the required version for must-use plugins.
+if (version_compare(wp_get_wp_version(), '7.2', '<')) {
+    return;
+}
 
 const WP_HEROICONS_VERSION = '2.0.0';
 
@@ -71,26 +77,7 @@ function wp_heroicons_resolve(string $icon): ?array
 }
 
 /**
- * Get the menu icons that WordPress can't render by itself, and optionally
- * add one to the list.
- *
- * @param array{style: string, name: string}|null $icon
- *
- * @return array<string, array{style: string, name: string}>
- */
-function wp_heroicons_fallbacks(?array $icon = null): array
-{
-    static $icons = [];
-
-    if ($icon !== null) {
-        $icons["{$icon['style']}-{$icon['name']}"] = $icon;
-    }
-
-    return $icons;
-}
-
-/**
- * Turn a Heroicons string into a menu icon WordPress understands.
+ * Turn a Heroicons string into the name of the registered icon.
  */
 function wp_heroicons_menu_icon(mixed $value): mixed
 {
@@ -104,17 +91,7 @@ function wp_heroicons_menu_icon(mixed $value): mixed
         return $value;
     }
 
-    $name = "heroicons/{$icon['style']}-{$icon['name']}";
-
-    // WordPress 7.2 renders registered icons in the admin menu.
-    if (function_exists('wp_is_valid_icon_name')) {
-        return $name;
-    }
-
-    wp_heroicons_fallbacks($icon);
-
-    // WordPress strips the slash from the class name in the admin menu.
-    return "dashicons-heroicons-{$icon['style']}-{$icon['name']}";
+    return "heroicons/{$icon['style']}-{$icon['name']}";
 }
 
 /**
@@ -136,10 +113,6 @@ function wp_heroicons_admin_menu(): void
 }
 
 add_action('init', function () {
-    if (!function_exists('wp_register_icon_collection')) {
-        return;
-    }
-
     wp_register_icon_collection('heroicons', ['label' => 'Heroicons']);
 
     foreach (wp_heroicons_icons() as $style => $names) {
@@ -163,36 +136,6 @@ add_filter('register_post_type_args', function (array $args) {
 add_action('admin_menu', 'wp_heroicons_admin_menu', PHP_INT_MAX);
 add_action('network_admin_menu', 'wp_heroicons_admin_menu', PHP_INT_MAX);
 add_action('user_admin_menu', 'wp_heroicons_admin_menu', PHP_INT_MAX);
-
-add_action('admin_enqueue_scripts', function () {
-    $icons = wp_heroicons_fallbacks();
-
-    if ($icons === []) {
-        return;
-    }
-
-    $css = <<<'CSS'
-    #adminmenu [class*='dashicons-heroicons-']:before {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      background-color: currentColor;
-      content: '';
-      -webkit-mask: var(--heroicon) center / contain no-repeat;
-      mask: var(--heroicon) center / contain no-repeat;
-    }
-    CSS;
-
-    foreach ($icons as $class => $icon) {
-        $url = plugins_url("/icons/{$icon['style']}/{$icon['name']}.svg", __FILE__);
-
-        $css .= "\n#adminmenu .dashicons-heroicons-{$class}:before { --heroicon: url('{$url}'); }";
-    }
-
-    wp_register_style('wp-heroicons-menu', false, [], WP_HEROICONS_VERSION);
-    wp_enqueue_style('wp-heroicons-menu');
-    wp_add_inline_style('wp-heroicons-menu', $css);
-});
 
 add_action(
     'enqueue_block_editor_assets',
