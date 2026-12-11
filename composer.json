@@ -1,6 +1,6 @@
 {
-    "name": "puredazzle/wp-block-heroicons",
-    "description": "A WordPress plugin for using Heroicons in your blocks.",
+    "name": "puredazzle/wp-heroicons",
+    "description": "A WordPress plugin for using Heroicons in your blocks, post types and admin menus.",
     "license": "MIT",
     "type": "wordpress-muplugin",
     "keywords": [
@@ -17,11 +17,19 @@
         }
     ],
     "require": {
-        "php": "^8.2"
+        "php": "^8.4"
+    },
+    "replace": {
+        "puredazzle/wp-block-heroicons": "self.version"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "config": {
         "preferred-install": "dist"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "2.0-dev"
+        }
     }
 }
