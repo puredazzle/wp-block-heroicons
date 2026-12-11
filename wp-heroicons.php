@@ -15,6 +15,7 @@
  * Author: Chris Andersson
  * Author URI: https://github.com/puredazzle
  * Version: 2.0.0
+ * Requires PHP: 8.4
  * Plugin URI: https://github.com/puredazzle/wp-heroicons
  * GitHub Plugin URI: puredazzle/wp-heroicons
  */

@@ -17,7 +17,7 @@
         }
     ],
     "require": {
-        "php": "^8.2"
+        "php": "^8.4"
     },
     "replace": {
         "puredazzle/wp-block-heroicons": "self.version"
